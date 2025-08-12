@@ -1,0 +1,470 @@
+[
+    {
+        "label": "re",
+        "kind": 6,
+        "isExtraImport": true,
+        "importPath": "re",
+        "description": "re",
+        "detail": "re",
+        "documentation": {}
+    },
+    {
+        "label": "pandas",
+        "kind": 6,
+        "isExtraImport": true,
+        "importPath": "pandas",
+        "description": "pandas",
+        "detail": "pandas",
+        "documentation": {}
+    },
+    {
+        "label": "pyttsx3",
+        "kind": 6,
+        "isExtraImport": true,
+        "importPath": "pyttsx3",
+        "description": "pyttsx3",
+        "detail": "pyttsx3",
+        "documentation": {}
+    },
+    {
+        "label": "preprocessing",
+        "importPath": "sklearn",
+        "description": "sklearn",
+        "isExtraImport": true,
+        "detail": "sklearn",
+        "documentation": {}
+    },
+    {
+        "label": "DecisionTreeClassifier",
+        "importPath": "sklearn.tree",
+        "description": "sklearn.tree",
+        "isExtraImport": true,
+        "detail": "sklearn.tree",
+        "documentation": {}
+    },
+    {
+        "label": "_tree",
+        "importPath": "sklearn.tree",
+        "description": "sklearn.tree",
+        "isExtraImport": true,
+        "detail": "sklearn.tree",
+        "documentation": {}
+    },
+    {
+        "label": "numpy",
+        "kind": 6,
+        "isExtraImport": true,
+        "importPath": "numpy",
+        "description": "numpy",
+        "detail": "numpy",
+        "documentation": {}
+    },
+    {
+        "label": "train_test_split",
+        "importPath": "sklearn.model_selection",
+        "description": "sklearn.model_selection",
+        "isExtraImport": true,
+        "detail": "sklearn.model_selection",
+        "documentation": {}
+    },
+    {
+        "label": "cross_val_score",
+        "importPath": "sklearn.model_selection",
+        "description": "sklearn.model_selection",
+        "isExtraImport": true,
+        "detail": "sklearn.model_selection",
+        "documentation": {}
+    },
+    {
+        "label": "SVC",
+        "importPath": "sklearn.svm",
+        "description": "sklearn.svm",
+        "isExtraImport": true,
+        "detail": "sklearn.svm",
+        "documentation": {}
+    },
+    {
+        "label": "csv",
+        "kind": 6,
+        "isExtraImport": true,
+        "importPath": "csv",
+        "description": "csv",
+        "detail": "csv",
+        "documentation": {}
+    },
+    {
+        "label": "warnings",
+        "kind": 6,
+        "isExtraImport": true,
+        "importPath": "warnings",
+        "description": "warnings",
+        "detail": "warnings",
+        "documentation": {}
+    },
+    {
+        "label": "Flask",
+        "importPath": "flask",
+        "description": "flask",
+        "isExtraImport": true,
+        "detail": "flask",
+        "documentation": {}
+    },
+    {
+        "label": "request",
+        "importPath": "flask",
+        "description": "flask",
+        "isExtraImport": true,
+        "detail": "flask",
+        "documentation": {}
+    },
+    {
+        "label": "jsonify",
+        "importPath": "flask",
+        "description": "flask",
+        "isExtraImport": true,
+        "detail": "flask",
+        "documentation": {}
+    },
+    {
+        "label": "home",
+        "kind": 2,
+        "importPath": "healthcare-chatbot.chat_bot",
+        "description": "healthcare-chatbot.chat_bot",
+        "peekOfCode": "def home():\n    return \"Welcome to the Medical Decision Support System!\"\nwarnings.filterwarnings(\"ignore\", category=DeprecationWarning)\n# Load training and testing data\ntraining = pd.read_csv('Data/Training.csv')\ntesting = pd.read_csv('Data/Testing.csv')\ncols = training.columns[:-1]\nx = training[cols]\ny = training['prognosis']\n# Group the training data by prognosis",
+        "detail": "healthcare-chatbot.chat_bot",
+        "documentation": {}
+    },
+    {
+        "label": "readn",
+        "kind": 2,
+        "importPath": "healthcare-chatbot.chat_bot",
+        "description": "healthcare-chatbot.chat_bot",
+        "peekOfCode": "def readn(nstr):\n    engine = pyttsx3.init()\n    engine.setProperty('voice', \"english+f5\")\n    engine.setProperty('rate', 130)\n    engine.say(nstr)\n    engine.runAndWait()\n    engine.stop()\nseverityDictionary = dict()\ndescription_list = dict()\nprecautionDictionary = dict()",
+        "detail": "healthcare-chatbot.chat_bot",
+        "documentation": {}
+    },
+    {
+        "label": "calc_condition",
+        "kind": 2,
+        "importPath": "healthcare-chatbot.chat_bot",
+        "description": "healthcare-chatbot.chat_bot",
+        "peekOfCode": "def calc_condition(exp, days):\n    total_severity = sum(severityDictionary.get(item, 0) for item in exp)\n    if (total_severity * days) / (len(exp) + 1) > 13:\n        return \"You should take the consultation from a doctor.\"\n    else:\n        return \"It might not be that bad but you should take precautions.\"\ndef getSeverityDict():\n    global severityDictionary\n    with open('MasterData/symptom_severity.csv') as csv_file:\n        csv_reader = csv.reader(csv_file, delimiter=',')",
+        "detail": "healthcare-chatbot.chat_bot",
+        "documentation": {}
+    },
+    {
+        "label": "getSeverityDict",
+        "kind": 2,
+        "importPath": "healthcare-chatbot.chat_bot",
+        "description": "healthcare-chatbot.chat_bot",
+        "peekOfCode": "def getSeverityDict():\n    global severityDictionary\n    with open('MasterData/symptom_severity.csv') as csv_file:\n        csv_reader = csv.reader(csv_file, delimiter=',')\n        for row in csv_reader:\n            if len(row) < 2:\n                continue  # Skip rows that do not have enough columns\n            try:\n                severityDictionary[row[0]] = int(row[1])\n            except ValueError:",
+        "detail": "healthcare-chatbot.chat_bot",
+        "documentation": {}
+    },
+    {
+        "label": "getDescription",
+        "kind": 2,
+        "importPath": "healthcare-chatbot.chat_bot",
+        "description": "healthcare-chatbot.chat_bot",
+        "peekOfCode": "def getDescription():\n    global description_list\n    with open('MasterData/symptom_Description.csv') as csv_file:\n        csv_reader = csv.reader(csv_file, delimiter=',')\n        for row in csv_reader:\n            if len(row) < 2:\n                continue\n            description_list[row[0]] = row[1]\ndef getprecautionDict():\n    global precautionDictionary",
+        "detail": "healthcare-chatbot.chat_bot",
+        "documentation": {}
+    },
+    {
+        "label": "getprecautionDict",
+        "kind": 2,
+        "importPath": "healthcare-chatbot.chat_bot",
+        "description": "healthcare-chatbot.chat_bot",
+        "peekOfCode": "def getprecautionDict():\n    global precautionDictionary\n    with open('MasterData/symptom_precaution.csv') as csv_file:\n        csv_reader = csv.reader(csv_file, delimiter=',')\n        for row in csv_reader:\n            if len(row) < 5:\n                continue\n            precautionDictionary[row[0]] = [row[1], row[2], row[3], row[4]]\ndef check_pattern(dis_list, inp):\n    pred_list = []",
+        "detail": "healthcare-chatbot.chat_bot",
+        "documentation": {}
+    },
+    {
+        "label": "check_pattern",
+        "kind": 2,
+        "importPath": "healthcare-chatbot.chat_bot",
+        "description": "healthcare-chatbot.chat_bot",
+        "peekOfCode": "def check_pattern(dis_list, inp):\n    pred_list = []\n    inp = inp.replace(' ', '_')\n    patt = f\"{inp}\"\n    regexp = re.compile(patt)\n    pred_list = [item for item in dis_list if regexp.search(item)]\n    if len(pred_list) > 0:\n        return 1, pred_list\n    else:\n        return 0, []",
+        "detail": "healthcare-chatbot.chat_bot",
+        "documentation": {}
+    },
+    {
+        "label": "sec_predict",
+        "kind": 2,
+        "importPath": "healthcare-chatbot.chat_bot",
+        "description": "healthcare-chatbot.chat_bot",
+        "peekOfCode": "def sec_predict(symptoms_exp):\n    df = pd.read_csv('Data/Training.csv')\n    X = df.iloc[:, :-1]\n    y = df['prognosis']\n    X_train, X_test, y_train, y_test = train_test_split(X, y, test_size=0.3, random_state=20)\n    rf_clf = DecisionTreeClassifier()\n    rf_clf.fit(X_train, y_train)\n    symptoms_dict = {symptom: index for index, symptom in enumerate(X.columns)}\n    input_vector = np.zeros(len(symptoms_dict))\n    for item in symptoms_exp:",
+        "detail": "healthcare-chatbot.chat_bot",
+        "documentation": {}
+    },
+    {
+        "label": "print_disease",
+        "kind": 2,
+        "importPath": "healthcare-chatbot.chat_bot",
+        "description": "healthcare-chatbot.chat_bot",
+        "peekOfCode": "def print_disease(node):\n    node = node[0]\n    val = node.nonzero() \n    disease = le.inverse_transform(val[0])\n    return list(map(lambda x: x.strip(), list(disease)))\ndef extract_symptoms(text, symptoms_list):\n    symptoms_found = []\n    text = text.lower() \n    for symptom in symptoms_list:\n        pattern = re.escape(symptom).replace('_', '[ _]')",
+        "detail": "healthcare-chatbot.chat_bot",
+        "documentation": {}
+    },
+    {
+        "label": "extract_symptoms",
+        "kind": 2,
+        "importPath": "healthcare-chatbot.chat_bot",
+        "description": "healthcare-chatbot.chat_bot",
+        "peekOfCode": "def extract_symptoms(text, symptoms_list):\n    symptoms_found = []\n    text = text.lower() \n    for symptom in symptoms_list:\n        pattern = re.escape(symptom).replace('_', '[ _]')\n        if re.search(r'\\b' + pattern + r'\\b', text):\n            symptoms_found.append(symptom)\n    return symptoms_found\n# Use a session-like approach for storing symptoms temporarily\nstored_symptoms = []",
+        "detail": "healthcare-chatbot.chat_bot",
+        "documentation": {}
+    },
+    {
+        "label": "getData",
+        "kind": 2,
+        "importPath": "healthcare-chatbot.chat_bot",
+        "description": "healthcare-chatbot.chat_bot",
+        "peekOfCode": "def getData():\n    global stored_symptoms\n    message = request.args.get('message', '').lower()\n    user_symptoms = extract_symptoms(message, list(symptoms_dict.keys()))\n    if user_symptoms:\n        stored_symptoms = user_symptoms\n        return jsonify({\"response\": \"How many days have you been experiencing these symptoms?\"})\n    else:\n        return greet()\n@app.route('/getDays', methods=['Get'])",
+        "detail": "healthcare-chatbot.chat_bot",
+        "documentation": {}
+    },
+    {
+        "label": "getDays",
+        "kind": 2,
+        "importPath": "healthcare-chatbot.chat_bot",
+        "description": "healthcare-chatbot.chat_bot",
+        "peekOfCode": "def getDays():\n    global stored_symptoms\n    message = request.args.get('message', '').lower()\n    match = re.search(r'\\d+', message)\n    if match:\n        num_days = int(match.group())\n        if stored_symptoms:\n            return {\"symptoms \": stored_symptoms,\n                    \"numdays\": num_days }\n    else:",
+        "detail": "healthcare-chatbot.chat_bot",
+        "documentation": {}
+    },
+    {
+        "label": "diagnose",
+        "kind": 2,
+        "importPath": "healthcare-chatbot.chat_bot",
+        "description": "healthcare-chatbot.chat_bot",
+        "peekOfCode": "def diagnose():\n    data = request.json\n    print(data)\n    num_days = data.get('num_days')\n    user_symptoms = data.get('user_symptoms', [])\n    print(num_days)\n    if num_days is None or not user_symptoms:\n        return {\"error\": \"num_days and user_symptoms are required\"}, 400\n    tree_ = clf.tree_\n    feature_name = [",
+        "detail": "healthcare-chatbot.chat_bot",
+        "documentation": {}
+    },
+    {
+        "label": "greet",
+        "kind": 2,
+        "importPath": "healthcare-chatbot.chat_bot",
+        "description": "healthcare-chatbot.chat_bot",
+        "peekOfCode": "def greet():\n    greeting = ['hello', 'hi','hii','hey','heyy','good morning','good afternoon','good evening','what\\'s up']\n    question = ['how are you', 'how do you do','how are u']\n    positive_response = ['i\\'m fine', 'i\\'m good','i\\'m great','i\\'m perfect','fine','good', 'great', 'perfect','i\\'m doing well', 'i\\'m doing good']\n    negative_response = ['i\\'m not fine', 'i\\'m not good','i\\'m not great','i\\'m not perfect','not fine','not good', 'not great','i\\'m not doing well', 'i\\'m not doing good','i\\'m sick','i\\'m ill']\n    message = request.args.get('message', '').lower()\n    reponse = \"\"\n    for greet in greeting:\n        pattern = re.escape(greet)\n        if re.search(pattern, message):",
+        "detail": "healthcare-chatbot.chat_bot",
+        "documentation": {}
+    },
+    {
+        "label": "app",
+        "kind": 5,
+        "importPath": "healthcare-chatbot.chat_bot",
+        "description": "healthcare-chatbot.chat_bot",
+        "peekOfCode": "app = Flask(__name__)\n@app.route('/')\ndef home():\n    return \"Welcome to the Medical Decision Support System!\"\nwarnings.filterwarnings(\"ignore\", category=DeprecationWarning)\n# Load training and testing data\ntraining = pd.read_csv('Data/Training.csv')\ntesting = pd.read_csv('Data/Testing.csv')\ncols = training.columns[:-1]\nx = training[cols]",
+        "detail": "healthcare-chatbot.chat_bot",
+        "documentation": {}
+    },
+    {
+        "label": "training",
+        "kind": 5,
+        "importPath": "healthcare-chatbot.chat_bot",
+        "description": "healthcare-chatbot.chat_bot",
+        "peekOfCode": "training = pd.read_csv('Data/Training.csv')\ntesting = pd.read_csv('Data/Testing.csv')\ncols = training.columns[:-1]\nx = training[cols]\ny = training['prognosis']\n# Group the training data by prognosis\nreduced_data = training.groupby(training['prognosis']).max()\n# Encode the target labels\nle = preprocessing.LabelEncoder()\nle.fit(y)",
+        "detail": "healthcare-chatbot.chat_bot",
+        "documentation": {}
+    },
+    {
+        "label": "testing",
+        "kind": 5,
+        "importPath": "healthcare-chatbot.chat_bot",
+        "description": "healthcare-chatbot.chat_bot",
+        "peekOfCode": "testing = pd.read_csv('Data/Testing.csv')\ncols = training.columns[:-1]\nx = training[cols]\ny = training['prognosis']\n# Group the training data by prognosis\nreduced_data = training.groupby(training['prognosis']).max()\n# Encode the target labels\nle = preprocessing.LabelEncoder()\nle.fit(y)\ny = le.transform(y)",
+        "detail": "healthcare-chatbot.chat_bot",
+        "documentation": {}
+    },
+    {
+        "label": "cols",
+        "kind": 5,
+        "importPath": "healthcare-chatbot.chat_bot",
+        "description": "healthcare-chatbot.chat_bot",
+        "peekOfCode": "cols = training.columns[:-1]\nx = training[cols]\ny = training['prognosis']\n# Group the training data by prognosis\nreduced_data = training.groupby(training['prognosis']).max()\n# Encode the target labels\nle = preprocessing.LabelEncoder()\nle.fit(y)\ny = le.transform(y)\n# Split the data into training and testing sets",
+        "detail": "healthcare-chatbot.chat_bot",
+        "documentation": {}
+    },
+    {
+        "label": "x",
+        "kind": 5,
+        "importPath": "healthcare-chatbot.chat_bot",
+        "description": "healthcare-chatbot.chat_bot",
+        "peekOfCode": "x = training[cols]\ny = training['prognosis']\n# Group the training data by prognosis\nreduced_data = training.groupby(training['prognosis']).max()\n# Encode the target labels\nle = preprocessing.LabelEncoder()\nle.fit(y)\ny = le.transform(y)\n# Split the data into training and testing sets\nx_train, x_test, y_train, y_test = train_test_split(x, y, test_size=0.33, random_state=42)",
+        "detail": "healthcare-chatbot.chat_bot",
+        "documentation": {}
+    },
+    {
+        "label": "y",
+        "kind": 5,
+        "importPath": "healthcare-chatbot.chat_bot",
+        "description": "healthcare-chatbot.chat_bot",
+        "peekOfCode": "y = training['prognosis']\n# Group the training data by prognosis\nreduced_data = training.groupby(training['prognosis']).max()\n# Encode the target labels\nle = preprocessing.LabelEncoder()\nle.fit(y)\ny = le.transform(y)\n# Split the data into training and testing sets\nx_train, x_test, y_train, y_test = train_test_split(x, y, test_size=0.33, random_state=42)\ntestx = testing[cols]",
+        "detail": "healthcare-chatbot.chat_bot",
+        "documentation": {}
+    },
+    {
+        "label": "reduced_data",
+        "kind": 5,
+        "importPath": "healthcare-chatbot.chat_bot",
+        "description": "healthcare-chatbot.chat_bot",
+        "peekOfCode": "reduced_data = training.groupby(training['prognosis']).max()\n# Encode the target labels\nle = preprocessing.LabelEncoder()\nle.fit(y)\ny = le.transform(y)\n# Split the data into training and testing sets\nx_train, x_test, y_train, y_test = train_test_split(x, y, test_size=0.33, random_state=42)\ntestx = testing[cols]\ntesty = testing['prognosis']\ntesty = le.transform(testy)",
+        "detail": "healthcare-chatbot.chat_bot",
+        "documentation": {}
+    },
+    {
+        "label": "le",
+        "kind": 5,
+        "importPath": "healthcare-chatbot.chat_bot",
+        "description": "healthcare-chatbot.chat_bot",
+        "peekOfCode": "le = preprocessing.LabelEncoder()\nle.fit(y)\ny = le.transform(y)\n# Split the data into training and testing sets\nx_train, x_test, y_train, y_test = train_test_split(x, y, test_size=0.33, random_state=42)\ntestx = testing[cols]\ntesty = testing['prognosis']\ntesty = le.transform(testy)\n# Train a DecisionTreeClassifier\nclf1 = DecisionTreeClassifier()",
+        "detail": "healthcare-chatbot.chat_bot",
+        "documentation": {}
+    },
+    {
+        "label": "y",
+        "kind": 5,
+        "importPath": "healthcare-chatbot.chat_bot",
+        "description": "healthcare-chatbot.chat_bot",
+        "peekOfCode": "y = le.transform(y)\n# Split the data into training and testing sets\nx_train, x_test, y_train, y_test = train_test_split(x, y, test_size=0.33, random_state=42)\ntestx = testing[cols]\ntesty = testing['prognosis']\ntesty = le.transform(testy)\n# Train a DecisionTreeClassifier\nclf1 = DecisionTreeClassifier()\nclf = clf1.fit(x_train, y_train)\n# Perform cross-validation and print the mean score",
+        "detail": "healthcare-chatbot.chat_bot",
+        "documentation": {}
+    },
+    {
+        "label": "testx",
+        "kind": 5,
+        "importPath": "healthcare-chatbot.chat_bot",
+        "description": "healthcare-chatbot.chat_bot",
+        "peekOfCode": "testx = testing[cols]\ntesty = testing['prognosis']\ntesty = le.transform(testy)\n# Train a DecisionTreeClassifier\nclf1 = DecisionTreeClassifier()\nclf = clf1.fit(x_train, y_train)\n# Perform cross-validation and print the mean score\nscores = cross_val_score(clf, x_test, y_test, cv=3)\nprint(\"Decision Tree Classifier mean cross-validation score:\", scores.mean())\n# Train a Support Vector Classifier and print the score",
+        "detail": "healthcare-chatbot.chat_bot",
+        "documentation": {}
+    },
+    {
+        "label": "testy",
+        "kind": 5,
+        "importPath": "healthcare-chatbot.chat_bot",
+        "description": "healthcare-chatbot.chat_bot",
+        "peekOfCode": "testy = testing['prognosis']\ntesty = le.transform(testy)\n# Train a DecisionTreeClassifier\nclf1 = DecisionTreeClassifier()\nclf = clf1.fit(x_train, y_train)\n# Perform cross-validation and print the mean score\nscores = cross_val_score(clf, x_test, y_test, cv=3)\nprint(\"Decision Tree Classifier mean cross-validation score:\", scores.mean())\n# Train a Support Vector Classifier and print the score\nmodel = SVC()",
+        "detail": "healthcare-chatbot.chat_bot",
+        "documentation": {}
+    },
+    {
+        "label": "testy",
+        "kind": 5,
+        "importPath": "healthcare-chatbot.chat_bot",
+        "description": "healthcare-chatbot.chat_bot",
+        "peekOfCode": "testy = le.transform(testy)\n# Train a DecisionTreeClassifier\nclf1 = DecisionTreeClassifier()\nclf = clf1.fit(x_train, y_train)\n# Perform cross-validation and print the mean score\nscores = cross_val_score(clf, x_test, y_test, cv=3)\nprint(\"Decision Tree Classifier mean cross-validation score:\", scores.mean())\n# Train a Support Vector Classifier and print the score\nmodel = SVC()\nmodel.fit(x_train, y_train)",
+        "detail": "healthcare-chatbot.chat_bot",
+        "documentation": {}
+    },
+    {
+        "label": "clf1",
+        "kind": 5,
+        "importPath": "healthcare-chatbot.chat_bot",
+        "description": "healthcare-chatbot.chat_bot",
+        "peekOfCode": "clf1 = DecisionTreeClassifier()\nclf = clf1.fit(x_train, y_train)\n# Perform cross-validation and print the mean score\nscores = cross_val_score(clf, x_test, y_test, cv=3)\nprint(\"Decision Tree Classifier mean cross-validation score:\", scores.mean())\n# Train a Support Vector Classifier and print the score\nmodel = SVC()\nmodel.fit(x_train, y_train)\nprint(\"SVM score:\", model.score(x_test, y_test))\n# Get feature importances from the Decision Tree",
+        "detail": "healthcare-chatbot.chat_bot",
+        "documentation": {}
+    },
+    {
+        "label": "clf",
+        "kind": 5,
+        "importPath": "healthcare-chatbot.chat_bot",
+        "description": "healthcare-chatbot.chat_bot",
+        "peekOfCode": "clf = clf1.fit(x_train, y_train)\n# Perform cross-validation and print the mean score\nscores = cross_val_score(clf, x_test, y_test, cv=3)\nprint(\"Decision Tree Classifier mean cross-validation score:\", scores.mean())\n# Train a Support Vector Classifier and print the score\nmodel = SVC()\nmodel.fit(x_train, y_train)\nprint(\"SVM score:\", model.score(x_test, y_test))\n# Get feature importances from the Decision Tree\nimportances = clf.feature_importances_",
+        "detail": "healthcare-chatbot.chat_bot",
+        "documentation": {}
+    },
+    {
+        "label": "scores",
+        "kind": 5,
+        "importPath": "healthcare-chatbot.chat_bot",
+        "description": "healthcare-chatbot.chat_bot",
+        "peekOfCode": "scores = cross_val_score(clf, x_test, y_test, cv=3)\nprint(\"Decision Tree Classifier mean cross-validation score:\", scores.mean())\n# Train a Support Vector Classifier and print the score\nmodel = SVC()\nmodel.fit(x_train, y_train)\nprint(\"SVM score:\", model.score(x_test, y_test))\n# Get feature importances from the Decision Tree\nimportances = clf.feature_importances_\nindices = np.argsort(importances)[::-1]\nfeatures = cols",
+        "detail": "healthcare-chatbot.chat_bot",
+        "documentation": {}
+    },
+    {
+        "label": "model",
+        "kind": 5,
+        "importPath": "healthcare-chatbot.chat_bot",
+        "description": "healthcare-chatbot.chat_bot",
+        "peekOfCode": "model = SVC()\nmodel.fit(x_train, y_train)\nprint(\"SVM score:\", model.score(x_test, y_test))\n# Get feature importances from the Decision Tree\nimportances = clf.feature_importances_\nindices = np.argsort(importances)[::-1]\nfeatures = cols\ndef readn(nstr):\n    engine = pyttsx3.init()\n    engine.setProperty('voice', \"english+f5\")",
+        "detail": "healthcare-chatbot.chat_bot",
+        "documentation": {}
+    },
+    {
+        "label": "importances",
+        "kind": 5,
+        "importPath": "healthcare-chatbot.chat_bot",
+        "description": "healthcare-chatbot.chat_bot",
+        "peekOfCode": "importances = clf.feature_importances_\nindices = np.argsort(importances)[::-1]\nfeatures = cols\ndef readn(nstr):\n    engine = pyttsx3.init()\n    engine.setProperty('voice', \"english+f5\")\n    engine.setProperty('rate', 130)\n    engine.say(nstr)\n    engine.runAndWait()\n    engine.stop()",
+        "detail": "healthcare-chatbot.chat_bot",
+        "documentation": {}
+    },
+    {
+        "label": "indices",
+        "kind": 5,
+        "importPath": "healthcare-chatbot.chat_bot",
+        "description": "healthcare-chatbot.chat_bot",
+        "peekOfCode": "indices = np.argsort(importances)[::-1]\nfeatures = cols\ndef readn(nstr):\n    engine = pyttsx3.init()\n    engine.setProperty('voice', \"english+f5\")\n    engine.setProperty('rate', 130)\n    engine.say(nstr)\n    engine.runAndWait()\n    engine.stop()\nseverityDictionary = dict()",
+        "detail": "healthcare-chatbot.chat_bot",
+        "documentation": {}
+    },
+    {
+        "label": "features",
+        "kind": 5,
+        "importPath": "healthcare-chatbot.chat_bot",
+        "description": "healthcare-chatbot.chat_bot",
+        "peekOfCode": "features = cols\ndef readn(nstr):\n    engine = pyttsx3.init()\n    engine.setProperty('voice', \"english+f5\")\n    engine.setProperty('rate', 130)\n    engine.say(nstr)\n    engine.runAndWait()\n    engine.stop()\nseverityDictionary = dict()\ndescription_list = dict()",
+        "detail": "healthcare-chatbot.chat_bot",
+        "documentation": {}
+    },
+    {
+        "label": "severityDictionary",
+        "kind": 5,
+        "importPath": "healthcare-chatbot.chat_bot",
+        "description": "healthcare-chatbot.chat_bot",
+        "peekOfCode": "severityDictionary = dict()\ndescription_list = dict()\nprecautionDictionary = dict()\nsymptoms_dict = {}\nfor index, symptom in enumerate(x):\n    symptoms_dict[symptom] = index\ndef calc_condition(exp, days):\n    total_severity = sum(severityDictionary.get(item, 0) for item in exp)\n    if (total_severity * days) / (len(exp) + 1) > 13:\n        return \"You should take the consultation from a doctor.\"",
+        "detail": "healthcare-chatbot.chat_bot",
+        "documentation": {}
+    },
+    {
+        "label": "description_list",
+        "kind": 5,
+        "importPath": "healthcare-chatbot.chat_bot",
+        "description": "healthcare-chatbot.chat_bot",
+        "peekOfCode": "description_list = dict()\nprecautionDictionary = dict()\nsymptoms_dict = {}\nfor index, symptom in enumerate(x):\n    symptoms_dict[symptom] = index\ndef calc_condition(exp, days):\n    total_severity = sum(severityDictionary.get(item, 0) for item in exp)\n    if (total_severity * days) / (len(exp) + 1) > 13:\n        return \"You should take the consultation from a doctor.\"\n    else:",
+        "detail": "healthcare-chatbot.chat_bot",
+        "documentation": {}
+    },
+    {
+        "label": "precautionDictionary",
+        "kind": 5,
+        "importPath": "healthcare-chatbot.chat_bot",
+        "description": "healthcare-chatbot.chat_bot",
+        "peekOfCode": "precautionDictionary = dict()\nsymptoms_dict = {}\nfor index, symptom in enumerate(x):\n    symptoms_dict[symptom] = index\ndef calc_condition(exp, days):\n    total_severity = sum(severityDictionary.get(item, 0) for item in exp)\n    if (total_severity * days) / (len(exp) + 1) > 13:\n        return \"You should take the consultation from a doctor.\"\n    else:\n        return \"It might not be that bad but you should take precautions.\"",
+        "detail": "healthcare-chatbot.chat_bot",
+        "documentation": {}
+    },
+    {
+        "label": "symptoms_dict",
+        "kind": 5,
+        "importPath": "healthcare-chatbot.chat_bot",
+        "description": "healthcare-chatbot.chat_bot",
+        "peekOfCode": "symptoms_dict = {}\nfor index, symptom in enumerate(x):\n    symptoms_dict[symptom] = index\ndef calc_condition(exp, days):\n    total_severity = sum(severityDictionary.get(item, 0) for item in exp)\n    if (total_severity * days) / (len(exp) + 1) > 13:\n        return \"You should take the consultation from a doctor.\"\n    else:\n        return \"It might not be that bad but you should take precautions.\"\ndef getSeverityDict():",
+        "detail": "healthcare-chatbot.chat_bot",
+        "documentation": {}
+    },
+    {
+        "label": "stored_symptoms",
+        "kind": 5,
+        "importPath": "healthcare-chatbot.chat_bot",
+        "description": "healthcare-chatbot.chat_bot",
+        "peekOfCode": "stored_symptoms = []\n@app.route('/getData', methods=['GET'])\ndef getData():\n    global stored_symptoms\n    message = request.args.get('message', '').lower()\n    user_symptoms = extract_symptoms(message, list(symptoms_dict.keys()))\n    if user_symptoms:\n        stored_symptoms = user_symptoms\n        return jsonify({\"response\": \"How many days have you been experiencing these symptoms?\"})\n    else:",
+        "detail": "healthcare-chatbot.chat_bot",
+        "documentation": {}
+    }
+]
